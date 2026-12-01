@@ -1,0 +1,5 @@
+Type,ID,Name,On,Detail1,Detail2
+Light,1,Lounge light,True,75,Warm white
+Speaker,2,Kitchen speaker,True,30,False
+Thermostat,3,Hall thermostat,True,19.5,21
+Camera,4,Front door camera,True,1080p,True

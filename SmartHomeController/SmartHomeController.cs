@@ -9,6 +9,10 @@ namespace SmartHomeController
         // which KIND of device is in the list: they are all SmartDevices.
         private List<SmartDevice> devices = new List<SmartDevice>();
 
+        
+
+        private DeviceStorage storage = new DeviceStorage(Path.Combine(AppContext.BaseDirectory( "Devices.csv"));
+
         // Public properties
         public int DeviceCount
         {
@@ -303,7 +307,30 @@ namespace SmartHomeController
             }
         }
 
+        private void LoadDevices()
+        {
+            Console.WriteLine$"Device file: {storage.FilePath}");
 
+            if (storage.fileExists() == true)
+            {
+                List<SmartDevice> loadDevices = new List<SmartDevice>();
+                loadDevices = storage.Load();
+
+                foreach (SmartDevice device in loadDevices)
+                {
+                    AddDevice(device);
+                }
+                Console.WriteLine($"Loaded devices from file");
+            }
+            else
+            {
+             AddStarterDevices();
+             Console.WriteLine($"There was no file so i added sample records instead.");
+            }
+            
+        }
+
+        
 
         // Main controlling logic
         static void Main(string[] args)
@@ -312,6 +339,8 @@ namespace SmartHomeController
             {
                 SmartHomeController controller = new SmartHomeController();
                 controller.AddStarterDevices();
+
+                
 
                 bool running = true;
                 while (running)
