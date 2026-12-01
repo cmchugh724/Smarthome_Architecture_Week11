@@ -30,6 +30,8 @@ namespace SmartHomeController
             set {  status = value; }
         }
 
+        public bool IsOn { get; set; }
+
         // Parameterised constructor
         public SmartDevice(int smartDeviceID, string smartDeviceName, bool smartDeviceStatus)
         {

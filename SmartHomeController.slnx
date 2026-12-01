@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="SmartHomeController.Tests/SmartHomeController.Tests.csproj" Id="2469dcc9-8783-46e0-85fa-909e973379df" />
   <Project Path="SmartHomeController/SmartHomeController.csproj" />
 </Solution>
